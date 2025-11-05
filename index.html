@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethel - Áudio Imersivo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#hero" class="logo">AETHEL</a>
+            <div class="menu-btn" id="menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menu-overlay">
+        <nav class="menu-nav">
+            <a href="#hero">Home</a>
+            <a href="#features">Recursos</a>
+            <a href="products.html">Produtos</a>
+            <a href="#specs">Especificações</a>
+            <a href="#contato">Contato</a>
+        </nav>
+    </div>
+
+    <main class="main-container">
+
+        <section id="hero" class="slide">
+            <div class="hero-background">
+                <img src="aethel-hero.png" alt="Fone de Ouvido Aethel">
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <h1 data-animate="fade-in-up">Aethel Aura</h1>
+                    <p data-animate="fade-in-up" style="animation-delay: 0.2s;">O silêncio nunca soou tão bem.</p>
+                    <div class="hero-buttons">
+                        <a href="#features" class="btn btn-ghost-claro" data-animate="fade-in-up" style="animation-delay: 0.4s;">Descubra</a>
+                        <a href="products.html" class="btn btn-ghost-claro" data-animate="fade-in-up" style="animation-delay: 0.5s;">Ver Produtos</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="slide secao-clara">
+            <div class="container">
+                <h2 data-animate="fade-in-up">Imersão Pura</h2>
+                <p data-animate="fade-in-up" style="animation-delay: 0.2s;">Cancelamento de ruído adaptativo e áudio espacial com drivers de grafeno. O mundo exterior desaparece. Sinta apenas o som, sem distrações, com mais de 40 horas de bateria.</p>
+                <a href="#specs" class="btn btn-ghost-escuro" data-animate="fade-in-up" style="animation-delay: 0.4s;">Ver Detalhes</a>
+            </div>
+        </section>
+
+        <section id="specs" class="slide secao-escura">
+            <div class="container specs-grid">
+                
+                <div class="specs-visual" data-animate="fade-in-up">
+                    <img src="aethel-specs.png" alt="Close-up do driver de grafeno do Aethel Aura">
+                    <h2 class="titulo-secao-escura">Engenharia de Precisão</h2>
+                </div>
+
+                <div class="specs-lista">
+                    <div class="spec-item" data-animate="fade-in-up" style="animation-delay: 0.2s;">
+                        <h3>Drivers de Grafeno 50mm</h3>
+                        <p>Leveza e rigidez para agudos cristalinos e graves profundos sem distorção.</p>
+                    </div>
+                    <div class="spec-item" data-animate="fade-in-up" style="animation-delay: 0.4s;">
+                        <h3>40+ Horas de Bateria</h3>
+                        <p>Com Cancelamento de Ruído Híbrido ativado. Energia para uma semana inteira de uso.</p>
+                    </div>
+                    <div class="spec-item" data-animate="fade-in-up" style="animation-delay: 0.6s;">
+                        <h3>Bluetooth 5.3 Multiponto</h3>
+                        <p>Conecte-se ao seu notebook e ao seu celular simultaneamente. Sem interrupções.</p>
+                    </div>
+                    <div class="spec-item" data-animate="fade-in-up" style="animation-delay: 0.8s;">
+                        <h3>ANC Híbrido Adaptativo</h3>
+                        <p>Microfones internos e externos analisam e silenciam o ruído ao seu redor em tempo real.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="slide secao-clara">
+            <div class="container">
+                <h2 class="titulo-secao-clara" data-animate="fade-in-up">Fale Conosco</h2>
+                <p class="subtitulo-secao-clara" data-animate="fade-in-up" style="animation-delay: 0.2s;">Pronto para experienciar o futuro do áudio? Envie sua mensagem.</p>
+                
+                <form class="form-contato" id="form-contato" data-animate="fade-in-up" style="animation-delay: 0.4s;">
+                    <div class="form-grid">
+                        <div class="form-grupo">
+                            <label for="nome">Nome</label>
+                            <input type="text" id="nome" name="nome" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="email">E-mail</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-grupo">
+                            <label for="telefone">Telefone</label>
+                            <input type="tel" id="telefone" name="telefone" required>
+                        </div>
+                        <div class="form-grupo-full">
+                            <label for="mensagem">Mensagem</label>
+                            <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-submit">
+                        <button type="submit" class="btn btn-primario-escuro">Enviar</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+    
+    <div class="cursor" id="cursor"></div>
+
+    <div id="toast-notificacao" class="toast-escondido"></div>
+
+    <section id="footer-slide" class="slide secao-escura">
+        <div class="footer-content">
+            <h2>AETHEL</h2>
+            <div class="footer-links">
+                <a href="#">Privacidade</a>
+                <a href="#">Legal</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <p class="copyright">&copy; 2025 Aethel. Design por V. Floriano.</p>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

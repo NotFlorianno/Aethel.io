@@ -1,0 +1,654 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    cursor: none; 
+}
+
+:root {
+    --cor-preto: #0A0B0D;
+    --cor-prata: #A6A3A1;
+    --cor-vermelho-destaque: #D9042B;
+    --cor-vermelho-escuro: #730220;
+    --cor-rosa-destaque: #F23568;
+
+    /* Cores de Base */
+    --cor-branco: #FFFFFF;
+    --cor-texto-escuro: #222222;
+    --cor-cinza-chumbo: #515659;
+}
+
+html {
+    scroll-behavior: smooth; 
+    scroll-padding-top: 80px; 
+    /* Habilita o scroll-snap na página principal (index.html) */
+    scroll-snap-type: y mandatory;
+}
+
+body {
+    font-family: 'Poppins', -apple-system, sans-serif;
+    background-color: var(--cor-branco);
+    color: var(--cor-texto-escuro);
+    line-height: 1.6;
+    overflow-x: hidden; 
+}
+
+/* Fundo preto para páginas especiais (como products.html) */
+body.body-preto {
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+    /* Desliga o snap na página de produtos */
+    scroll-snap-type: none;
+}
+
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+/* --- Cursor Customizado (Estilo RR) --- */
+.cursor {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--cor-branco); /* Cor padrão (para fundos escuros) */
+    border-radius: 50%;
+    position: fixed;
+    z-index: 10001; 
+    pointer-events: none; 
+    transform: translate(-50%, -50%); 
+    transition: all 0.1s ease-out, border-color 0s; /* Transição instantânea da cor da borda */
+}
+/* Nova classe para seções claras */
+.cursor.cursor-dark {
+    border-color: var(--cor-preto); /* Cor preta (para fundos claros) */
+}
+
+.cursor.hover-grow {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: var(--cor-branco);
+    mix-blend-mode: difference; 
+}
+@media (pointer: coarse) {
+    .cursor {
+        display: none;
+    }
+    * {
+        cursor: auto;
+    }
+}
+
+
+/* --- Cabeçalho & Navegação (Estilo RR) --- */
+header {
+    background-color: var(--cor-preto); 
+    padding: 1.2rem 0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--cor-prata);
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+/* Botão de Menu (Hambúrguer) */
+.menu-btn {
+    width: 28px;
+    height: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: none; 
+    z-index: 1001;
+}
+
+.menu-btn span {
+    width: 100%;
+    height: 2px;
+    background-color: var(--cor-branco);
+    border-radius: 2px;
+    transition: all 0.3s ease-in-out;
+    transform-origin: center;
+}
+
+/* "X" Perfeito */
+.menu-btn.ativo span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.menu-btn.ativo span:nth-child(2) {
+    opacity: 0;
+    transform: scale(0);
+}
+.menu-btn.ativo span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Menu Overlay (Estilo RR) */
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+    
+    background-color: rgba(10, 11, 13, 0.8);
+    backdrop-filter: blur(20px);
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+    transition: all 0.4s ease-in-out;
+}
+
+.menu-overlay.ativo {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.menu-nav {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+
+.menu-nav a {
+    color: var(--cor-prata);
+    text-decoration: none;
+    font-size: 2.5rem;
+    font-weight: 300;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.menu-nav a:hover {
+    color: var(--cor-branco);
+    transform: scale(1.1);
+}
+
+/* --- Botões (Estilo RR "Ghost") --- */
+.btn {
+    padding: 0.75rem 2.5rem;
+    border-radius: 50px; 
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+    cursor: none; 
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Botão "Ghost" Claro (para fundos escuros) */
+.btn-ghost-claro {
+    background-color: transparent;
+    color: var(--cor-prata);
+    border: 1px solid var(--cor-prata);
+}
+.btn-ghost-claro:hover {
+    background-color: var(--cor-prata);
+    color: var(--cor-preto);
+}
+
+/* Botão "Ghost" Escuro (para fundos claros) */
+.btn-ghost-escuro {
+    background-color: transparent;
+    color: var(--cor-preto);
+    border: 1px solid var(--cor-preto);
+}
+.btn-ghost-escuro:hover {
+    background-color: var(--cor-preto);
+    color: var(--cor-branco);
+}
+
+/* Botão Primário Escuro (Formulário) */
+.btn-primario-escuro {
+    background-color: var(--cor-vermelho-destaque);
+    color: var(--cor-branco);
+    border: 1px solid var(--cor-vermelho-destaque);
+}
+.btn-primario-escuro:hover {
+    background-color: var(--cor-vermelho-escuro);
+    border-color: var(--cor-vermelho-escuro);
+}
+
+
+/* --- Layout de Seção "Full Page" (Estilo RR) --- */
+.slide {
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 0; 
+    scroll-snap-align: start;
+}
+
+/* --- Seção Hero --- */
+#hero {
+    background-color: var(--cor-preto);
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.5; 
+}
+
+.hero-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+#hero h1 {
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--cor-branco);
+    margin-bottom: 0.5rem;
+}
+
+#hero p {
+    font-size: 1.5rem;
+    color: var(--cor-prata);
+    font-weight: 300;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* --- Seções Claras --- */
+.secao-clara {
+    background-color: var(--cor-prata);
+    color: var(--cor-preto);
+}
+.secao-escura {
+    background-color: var(--cor-preto);
+    color: var(--cor-prata);
+}
+
+#features h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--cor-preto);
+    margin-bottom: 1rem;
+}
+
+#features p {
+    font-size: 1.2rem;
+    color: var(--cor-texto-escuro);
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+}
+
+/* --- Seção Especificações (Layout Elaborado) --- */
+#specs {
+    border-top: 1px solid var(--cor-vermelho-escuro);
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    text-align: left;
+}
+
+.specs-visual img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.titulo-secao-escura {
+    font-size: 3rem;
+    font-weight: 700;
+    text-align: left;
+    color: var(--cor-branco);
+    margin-top: 1.5rem;
+}
+
+.specs-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.spec-item h3 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--cor-rosa-destaque);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.spec-item p {
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--cor-branco);
+}
+
+/* --- Seção Contato (Formulário) --- */
+#contato.secao-clara {
+    background-color: var(--cor-branco); /* Fundo branco */
+}
+
+.titulo-secao-clara {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--cor-preto);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.subtitulo-secao-clara {
+    font-size: 1.1rem;
+    color: var(--cor-cinza-chumbo);
+    text-align: center;
+    margin-bottom: 3rem;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-contato {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.form-grupo {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grupo-full {
+    grid-column: 1 / -1; 
+    display: flex;
+    flex-direction: column;
+}
+
+.form-grupo label,
+.form-grupo-full label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--cor-preto);
+    margin-bottom: 0.5rem;
+    text-align: left;
+}
+
+.form-grupo input,
+.form-grupo-full textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--cor-prata);
+    background-color: var(--cor-branco);
+    color: var(--cor-texto-escuro);
+    font-size: 1rem;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.form-grupo input:focus,
+.form-grupo-full textarea:focus {
+    outline: none;
+    border-color: var(--cor-vermelho-destaque);
+    box-shadow: 0 0 5px rgba(217, 4, 43, 0.5);
+}
+
+.form-grupo-full textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.form-submit {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* Estilo para campos inválidos (JS) */
+.campo-invalido {
+    border-color: var(--cor-vermelho-escuro) !important; 
+    box-shadow: 0 0 5px rgba(115, 2, 32, 0.5); 
+}
+
+/* --- Seção Footer (Estilo RR) --- */
+#footer-slide {
+    min-height: 50vh; /* Footer é menor */
+    border-top: 1px solid var(--cor-vermelho-escuro);
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+}
+
+.footer-content h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--cor-prata);
+    margin-bottom: 2rem;
+}
+
+.footer-links {
+    margin-bottom: 2rem;
+}
+
+.footer-links a {
+    color: var(--cor-prata);
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: 300;
+}
+.footer-links a:hover {
+    color: var(--cor-branco);
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: var(--cor-cinza-chumbo);
+}
+
+/* --- Animações de "Reveal" (JS) --- */
+[data-animate] {
+    opacity: 0;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.fade-in-up {
+    transform: translateY(40px);
+}
+
+/* Classe que o JS vai adicionar */
+.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Notificação "Balão" (Toast) --- */
+#toast-notificacao {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px); 
+    padding: 0.75rem 1.5rem;
+    border-radius: 5px;
+    font-weight: 500;
+    z-index: 1001;
+    opacity: 0;
+    transition: all 0.3s ease-out;
+    box-shadow: 0 5px 15px rgba(0,0,0, 0.2);
+    cursor: none;
+}
+
+#toast-notificacao.toast-visivel {
+    transform: translateX(-50%) translateY(0); 
+    opacity: 1;
+}
+
+#toast-notificacao.toast-escondido {
+    transform: translateX(-50%) translateY(100px); 
+    opacity: 0;
+}
+
+#toast-notificacao { /* Sucesso */
+    background-color: var(--cor-rosa-destaque);
+    color: var(--cor-preto);
+}
+
+#toast-notificacao.toast-erro { /* Erro */
+    background-color: var(--cor-vermelho-destaque);
+    color: var(--cor-branco);
+}
+
+
+/*
+ * =========================================
+ * PÁGINA DE PRODUTOS
+ * =========================================
+*/
+
+.showroom-container {
+    /* * ANALISTA: MUDANÇA DE LAYOUT
+     * Trocado de 'column' para 'grid' 50/50
+    */
+    display: grid;
+    grid-template-columns: 350px 1fr; /* Coluna de menu e coluna de display */
+    height: 100vh;
+    padding-top: 80px; /* Compensa o header fixo */
+    align-items: center;
+    gap: 3rem;
+}
+
+/* Coluna da Esquerda: Navegação */
+.product-nav {
+    border-right: 1px solid var(--cor-vermelho-escuro);
+    padding: 3rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.product-nav ul {
+    list-style: none;
+}
+
+.product-nav .product-link {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: 500;
+    color: var(--cor-cinza-chumbo);
+    text-decoration: none;
+    padding: 0.5rem 0;
+    transition: all 0.3s ease;
+}
+
+.product-nav .product-link:hover {
+    color: var(--cor-branco);
+    transform: translateX(10px);
+}
+
+/* Classe 'ativa' que o JS vai adicionar */
+.product-nav .product-link.ativo {
+    color: var(--cor-vermelho-destaque);
+    transform: translateX(10px);
+}
+
+/* Coluna da Direita: Display */
+.product-display {
+    padding: 3rem;
+    display: grid; /* MUDADO */
+    grid-template-columns: 1fr 1fr; /* Imagem (1fr) e Texto (1fr) */
+    align-items: center;
+    text-align: left; /* MUDADO */
+    gap: 2rem;
+    position: relative;
+}
+
+.product-image-wrapper {
+    width: 100%;
+    max-width: 100%; /* Ocupa 100% da sua coluna de grid */
+    margin-bottom: 0; /* Removido */
+    position: relative;
+}
+
+.product-image-wrapper img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    opacity: 0; 
+    transform: scale(0.95);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+}
+
+/* Classe 'visivel' que o JS adiciona para animar a imagem */
+.product-image-wrapper img.visivel {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.product-info {
+    position: relative;
+}
+
+.product-info h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--cor-branco);
+    margin-bottom: 0.5rem;
+}
+
+.product-info p {
+    font-size: 1.2rem;
+    color: var(--cor-prata);
+    font-weight: 300;
+}

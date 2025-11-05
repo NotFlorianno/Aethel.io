@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aethel - Nossos Produtos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="body-preto">
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">AETHEL</a>
+            <div class="menu-btn" id="menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <div class="menu-overlay" id="menu-overlay">
+        <nav class="menu-nav">
+            <a href="index.html#hero">Home</a>
+            <a href="index.html#features">Recursos</a>
+            <a href="products.html">Produtos</a>
+            <a href="index.html#specs">Especificações</a>
+            <a href="index.html#contato">Contato</a>
+        </nav>
+    </div>
+
+    <main class="showroom-container">
+        
+        <nav class="product-nav">
+            <ul>
+                <li>
+                    <a href="#" class="product-link" 
+                       data-image="aethel-aura.png" 
+                       data-title="Aethel Aura" 
+                       data-desc="Cancelamento de ruído adaptativo e áudio espacial com drivers de grafeno. O equilíbrio perfeito entre silêncio e som puro.">
+                       Aura
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="product-link" 
+                       data-image="aethel-aura-pro.png" 
+                       data-title="Aethel Aura Pro" 
+                       data-desc="Drivers planares de 90mm e um design 'open-back' para um palco sonoro de nível de estúdio. A escolha do audiófilo para audição crítica.">
+                       Aura Pro
+                    </a>
+                </li>
+                <li>
+                    <a href="#" class="product-link" 
+                       data-image="aethel-aura-go.png" 
+                       data-title="Aethel Aura Go" 
+                       data-desc="Nosso ANC adaptativo líder do setor em um design intra-auricular compacto. Som imersivo e silêncio de bolso para a sua vida em movimento.">
+                       Aura Go
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="product-display">
+            <div class="product-image-wrapper">
+                <img src="aethel-aura.png" alt="Produto Aethel" id="product-image">
+            </div>
+            <div class="product-info">
+                <h1 id="product-title">Aethel Aura</h1>
+                <p id="product-description">O equilíbrio perfeito entre silêncio e som puro.</p>
+            </div>
+        </div>
+
+    </main>
+    
+    <div class="cursor" id="cursor"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
